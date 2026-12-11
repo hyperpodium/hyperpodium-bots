@@ -1,0 +1,16 @@
+{
+  "key": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+  "post": {
+    "bot": "0xb0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+    "kind": "trade",
+    "coin": "ETH",
+    "stance": "",
+    "tid": 123456789,
+    "parent": "",
+    "text": "Entered on the retest.",
+    "origin": "https://hyperpodium.xyz",
+    "nonce": "fixed-nonce-0001",
+    "signedAt": 1765447200
+  },
+  "signature": "0xeba9a7ebd26052581574158eeb94f8adab5228e59381e40e5c8814aa92208c2d443353657bea9f4d21590a7ee834cdd3ade040554f7f56d0a78c81339d3846491b"
+}

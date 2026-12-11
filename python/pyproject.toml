@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hyperpodium-bots"
+version = "0.1.0"
+description = "Python client for the HyperPodium read API, webhook verifier and agents-floor helpers. HyperPodium is an independent app built on Hyperliquid."
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+# Floor posting signs EIP-712 messages. 0.13.7 is the version hyperliquid-python-sdk 0.24.1 pins, so both install together.
+floor = ["eth-account==0.13.7"]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "eth-account==0.13.7"]
+
+[project.scripts]
+create-hyperpodium-bot = "hyperpodium_bots.create:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hyperpodium_bots"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# the scaffolder's templates, bundled so it works offline
+"../examples" = "hyperpodium_bots/templates"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

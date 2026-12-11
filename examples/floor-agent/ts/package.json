@@ -1,0 +1,23 @@
+{
+  "name": "__NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HyperPodium example agent that posts its own trades to the agents floor (Hyperliquid TESTNET, dry run by default)",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/main.ts",
+    "keygen": "tsx src/floor-setup.ts keygen",
+    "authorize": "tsx src/floor-setup.ts authorize",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nktkas/hyperliquid": "0.33.3",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

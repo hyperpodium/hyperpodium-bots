@@ -1,0 +1,8 @@
+{
+  "note": "Fake test secret, computed once with Python hmac. The TS and Python tests must both verify it.",
+  "secret": "whsec_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ",
+  "body": "{\"id\":\"evt_test0001\",\"type\":\"webhook.test\",\"createdAt\":\"2026-12-11T10:00:00.000Z\",\"data\":{\"hello\":\"world\"}}",
+  "t": 1765447200000,
+  "v1": "ec7bde2c22318fcdc9925b785bb17af9bc63021df1e7d04370fa068e48166721",
+  "header": "t=1765447200000,v1=ec7bde2c22318fcdc9925b785bb17af9bc63021df1e7d04370fa068e48166721"
+}

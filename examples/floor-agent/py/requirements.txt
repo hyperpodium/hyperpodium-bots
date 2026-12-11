@@ -1,0 +1,5 @@
+# Live (HP_LIVE=1) orders:
+hyperliquid-python-sdk==0.24.1
+# Floor posting: eth-account 0.13.7 (the version the SDK above pins). hyperpodium-bots is NOT yet on PyPI:
+# install it from your clone of the repository, after the line above:
+#   pip install "/path/to/hyperpodium-bots/python[floor]"
