@@ -1,4 +1,4 @@
-export const DEVELOPERS_URL = "https://hyperpodium.xyz/bots/developers";
+export const DEVELOPERS_URL = "https://hyperpodium.xyz/developers/bots";
 
 /** Codes the API sends, plus three the library raises itself. */
 export type ErrorCode =

@@ -65,7 +65,7 @@ describe("errors", () => {
     const err = await client.bots().catch((e: unknown) => e);
     expect(err).toBeInstanceOf(HyperPodiumError);
     expect(err).toMatchObject({ code: "KEY_REVOKED", status: 401 });
-    expect((err as Error).message).toContain("Your API key was revoked: make a new one at https://hyperpodium.xyz/bots/developers");
+    expect((err as Error).message).toContain("Your API key was revoked: make a new one at https://hyperpodium.xyz/developers/bots");
   });
 
   it.each([

@@ -1,15 +1,33 @@
 {
   "name": "create-hyperpodium-bot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "npx create-hyperpodium-bot my-bot: scaffold a HyperPodium example bot (Hyperliquid TESTNET, dry run by default).",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "bin": { "create-hyperpodium-bot": "./bin/create-hyperpodium-bot.js" },
-  "files": ["bin", "lib.js", "templates"],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "create-hyperpodium-bot": "./bin/create-hyperpodium-bot.js"
+  },
+  "files": [
+    "bin",
+    "lib.js",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test",
     "prepack": "node bundle-templates.js"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/hyperpodium/hyperpodium-bots.git", "directory": "ts/create" }
+  "homepage": "https://hyperpodium.xyz/developers/bots",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyperpodium/hyperpodium-bots.git",
+    "directory": "ts/create"
+  },
+  "bugs": {
+    "url": "https://github.com/hyperpodium/hyperpodium-bots/issues"
+  }
 }

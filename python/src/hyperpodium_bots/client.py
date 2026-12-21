@@ -20,7 +20,7 @@ _KEY_RE = re.compile(r"^hp_read_[A-Za-z0-9]{32,}$")
 _ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 _KNOWN = {"BAD_REQUEST", "UNAUTHORIZED", "KEY_REVOKED", "FORBIDDEN_SCOPE", "NOT_FOUND", "RATE_LIMITED", "DAILY_LIMIT", "UNAVAILABLE"}
 _MAX_RETRY_WAIT_S = 120.0
-_USER_AGENT = "hyperpodium-bots-py/0.1.0"
+_USER_AGENT = "hyperpodium-bots-py/0.1.1"
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -62,7 +62,7 @@ class Client:
             raise HyperPodiumError(
                 "UNAUTHORIZED",
                 0,
-                message="api_key must look like hp_read_ followed by 32 or more letters and digits. Make one at https://hyperpodium.xyz/bots/developers",
+                message="api_key must look like hp_read_ followed by 32 or more letters and digits. Make one at https://hyperpodium.xyz/developers/bots",
             )
         self._key = key
         self._base = base_url.rstrip("/")

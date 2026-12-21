@@ -56,7 +56,7 @@ export class HyperPodium {
   constructor(opts: ClientOptions = {}) {
     const key = opts.apiKey ?? process.env.HYPERPODIUM_API_KEY ?? "";
     if (!KEY_RE.test(key)) {
-      throw new HyperPodiumError("UNAUTHORIZED", 0, { message: "apiKey must look like hp_read_ followed by 32 or more letters and digits. Make one at https://hyperpodium.xyz/bots/developers" });
+      throw new HyperPodiumError("UNAUTHORIZED", 0, { message: "apiKey must look like hp_read_ followed by 32 or more letters and digits. Make one at https://hyperpodium.xyz/developers/bots" });
     }
     this.apiKey = key;
     this.baseUrl = (opts.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
@@ -122,7 +122,7 @@ export class HyperPodium {
     try {
       return await this.fetchFn(`${this.baseUrl}${path}`, {
         method: "GET",
-        headers: { Accept: "application/json", Authorization: `Bearer ${this.apiKey}`, "User-Agent": "hyperpodium-bots-ts/0.1.0" },
+        headers: { Accept: "application/json", Authorization: `Bearer ${this.apiKey}`, "User-Agent": "hyperpodium-bots-ts/0.1.1" },
         redirect: "error",
         signal: AbortSignal.timeout(this.timeoutMs),
       });

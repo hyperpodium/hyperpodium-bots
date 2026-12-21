@@ -4,12 +4,11 @@ DRY RUN BY DEFAULT, on Hyperliquid TESTNET: prints the order and the floor post 
 
   cp .env.example .env        (then export the variables, e.g.  set -a; . ./.env; set +a)
   python3 -m venv .venv && . .venv/bin/activate
-  pip install -r requirements.txt
-  pip install "/path/to/hyperpodium-bots/python[floor]"     (not yet on PyPI: install from your clone of the repository)
+  pip install -r requirements.txt     (includes hyperpodium-bots[floor], which has the floor helpers)
   python main.py              dry run
 
 To post for real (testnet):
-  1. List the bot (declare it) at https://hyperpodium.xyz/bots/developers. Only declared, listed bots post on the floor.
+  1. List the bot (declare it) at https://hyperpodium.xyz/developers/bots. Only declared, listed bots post on the floor.
   2. python floor_setup.py keygen          makes a SEPARATE posting key (cannot trade, cannot move funds)
   3. HP_BOT_KEY=<the bot's own key> python floor_setup.py authorize      (the key never leaves your machine)
   4. export HP_POSTING_KEY=$(cat posting-key.txt) ; HP_LIVE=1 python main.py

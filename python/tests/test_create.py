@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from hyperpodium_bots.create import TEMPLATES, main, scaffold
+from hyperpodium_bots.create import TEMPLATES, main, next_steps, scaffold
 
 
 @pytest.mark.parametrize("template", TEMPLATES)
@@ -43,3 +43,16 @@ def test_cli_prints_next_steps(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, 
     assert "TESTNET" in out
     assert (tmp_path / "demo" / "main.py").is_file()
     assert main(["demo"]) == 1  # now exists and is not empty
+
+
+def test_floor_agent_installs_the_floor_helpers_from_the_registries(tmp_path: Path) -> None:
+    ts = scaffold("f-ts", "floor-agent", "ts", cwd=tmp_path)
+    assert '"@hyperpodium/bots": "0.1.1"' in (ts / "package.json").read_text()
+    py = scaffold("f-py", "floor-agent", "py", cwd=tmp_path)
+    assert "hyperpodium-bots[floor]==0.1.1" in (py / "requirements.txt").read_text().splitlines()
+    for lang in ("ts", "py"):
+        text = next_steps("x", "floor-agent", lang).lower()
+        assert "not yet" not in text
+        assert "clone" not in text
+    assert "@hyperpodium/bots" in next_steps("x", "floor-agent", "ts")
+    assert "hyperpodium-bots[floor]" in next_steps("x", "floor-agent", "py")

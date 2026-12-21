@@ -24,7 +24,7 @@ async function postToFloor(side: string, reason: string, size: number, price: nu
     console.log("Order placed, but no entry fill found yet: no post sent.");
     return;
   }
-  const { FloorClient } = await import("@hyperpodium/bots/floor"); // install it from the repository clone, see README.txt
+  const { FloorClient } = await import("@hyperpodium/bots/floor");
   const floor = new FloorClient({ baseUrl: SITE_URL, bot: config.accountAddress, postingKey });
   console.log("Posted to the floor:", JSON.stringify(await floor.postTrade({ coin: config.coin, tid, text: postText(side, reason, size, price) })));
 }

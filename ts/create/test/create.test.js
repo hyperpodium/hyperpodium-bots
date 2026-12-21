@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { parseArgs, scaffold, TEMPLATES } from "../lib.js";
+import { nextSteps, parseArgs, scaffold, TEMPLATES } from "../lib.js";
 
 const tmp = () => mkdtempSync(join(tmpdir(), "hpbot-"));
 
@@ -51,4 +51,14 @@ test("the bin works end to end", () => {
   assert.match(out, /Next steps/);
   assert.match(out, /TESTNET/);
   assert.ok(existsSync(join(cwd, "demo", "main.py")));
+});
+
+test("floor-agent installs the floor helpers from the registries, pinned to 0.1.1", () => {
+  const ts = scaffold({ name: "f-ts", template: "floor-agent", lang: "ts", cwd: tmp() });
+  assert.equal(JSON.parse(readFileSync(join(ts, "package.json"), "utf8")).dependencies["@hyperpodium/bots"], "0.1.1");
+  const py = scaffold({ name: "f-py", template: "floor-agent", lang: "py", cwd: tmp() });
+  assert.match(readFileSync(join(py, "requirements.txt"), "utf8"), /^hyperpodium-bots\[floor\]==0\.1\.1$/m);
+  for (const lang of ["ts", "py"]) assert.doesNotMatch(nextSteps("x", "floor-agent", lang), /not yet|clone/i);
+  assert.match(nextSteps("x", "floor-agent", "ts"), /@hyperpodium\/bots/);
+  assert.match(nextSteps("x", "floor-agent", "py"), /hyperpodium-bots\[floor\]/);
 });

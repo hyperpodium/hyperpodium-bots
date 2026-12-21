@@ -100,7 +100,7 @@ def test_revoked_key_message(fake: Fake) -> None:
         client(fake).bots()
     assert e.value.code == "KEY_REVOKED"
     assert e.value.status == 401
-    assert "Your API key was revoked: make a new one at https://hyperpodium.xyz/bots/developers" in str(e.value)
+    assert "Your API key was revoked: make a new one at https://hyperpodium.xyz/developers/bots" in str(e.value)
 
 
 @pytest.mark.parametrize(("status", "code"), [(400, "BAD_REQUEST"), (401, "UNAUTHORIZED"), (403, "FORBIDDEN_SCOPE"), (404, "NOT_FOUND"), (503, "UNAVAILABLE")])

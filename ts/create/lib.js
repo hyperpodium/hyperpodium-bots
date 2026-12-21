@@ -47,12 +47,12 @@ export function scaffold({ name, template = "trend", lang = "ts", cwd = process.
 export function nextSteps(name, template, lang) {
   const install = lang === "ts" ? "npm install" : "python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt";
   const run = lang === "ts" ? "npm start" : "python main.py";
-  const extra = template === "floor-agent" ? "\n  The floor helpers are not yet on npm/PyPI: install them from the repository clone (see README.txt in the project)." : "";
+  const extra = template === "floor-agent" ? (lang === "ts" ? "\n  The floor helpers come from @hyperpodium/bots (/floor), installed by npm install." : "\n  The floor helpers come from hyperpodium-bots[floor], installed by pip install -r requirements.txt.") : "";
   return (
     `\nCreated ${name} (${template}, ${lang}). It runs on Hyperliquid TESTNET, as a DRY RUN: it prints the order it would place.\n` +
     `\nNext steps:\n  cd ${name}\n  cp .env.example .env     # names only: fill in your own values, never commit .env\n  ${install}\n  ${run}              # dry run\n` +
     "\nTo place real TESTNET orders: set HP_LIVE=1, HL_AGENT_PRIVATE_KEY (an API-wallet key, never your main key) and HL_ACCOUNT_ADDRESS." +
-    `${extra}\nDeclare a test bot on chain 998 from https://hyperpodium.xyz/bots/developers to see it in the sandbox.\nPast results do not guarantee future results.\n`
+    `${extra}\nDeclare a test bot on chain 998 from https://hyperpodium.xyz/developers/bots to see it in the sandbox.\nPast results do not guarantee future results.\n`
   );
 }
 

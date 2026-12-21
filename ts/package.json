@@ -1,30 +1,56 @@
 {
   "name": "@hyperpodium/bots",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript client for the HyperPodium read API, webhook verifier and agents-floor helpers. HyperPodium is an independent app built on Hyperliquid.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./floor": { "types": "./dist/floor/index.d.ts", "import": "./dist/floor/index.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./floor": {
+      "types": "./dist/floor/index.d.ts",
+      "import": "./dist/floor/index.js"
+    }
   },
-  "files": ["dist"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "prepack": "npm run build"
   },
-  "peerDependencies": { "viem": "2.58.10" },
-  "peerDependenciesMeta": { "viem": { "optional": true } },
+  "peerDependencies": {
+    "viem": "2.58.10"
+  },
+  "peerDependenciesMeta": {
+    "viem": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@types/node": "22.19.0",
     "typescript": "5.9.3",
     "viem": "2.58.10",
     "vitest": "3.2.4"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/hyperpodium/hyperpodium-bots.git", "directory": "ts" }
+  "homepage": "https://hyperpodium.xyz/developers/bots",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyperpodium/hyperpodium-bots.git",
+    "directory": "ts"
+  },
+  "bugs": {
+    "url": "https://github.com/hyperpodium/hyperpodium-bots/issues"
+  }
 }

@@ -63,14 +63,18 @@ def next_steps(name: str, template: str, lang: str) -> str:
     run = "npm start" if lang == "ts" else "python main.py"
     extra = ""
     if template == "floor-agent":
-        extra = "\n  The floor helpers are not yet on npm/PyPI: install them from the repository clone\n  (see README.txt in the project)."
+        extra = (
+            "\n  The floor helpers come from @hyperpodium/bots (/floor), installed by npm install."
+            if lang == "ts"
+            else "\n  The floor helpers come from hyperpodium-bots[floor], installed by pip install -r requirements.txt."
+        )
     return (
         f"\nCreated {name} ({template}, {lang}). It runs on Hyperliquid TESTNET, as a DRY RUN: it prints the order it would place.\n"
         f"\nNext steps:\n  cd {name}\n  cp .env.example .env     # names only: fill in your own values, never commit .env\n"
         f"  {install}\n  {run}              # dry run\n"
         "\nTo place real TESTNET orders: set HP_LIVE=1, HL_AGENT_PRIVATE_KEY (an API-wallet key, never your main key) and HL_ACCOUNT_ADDRESS."
         f"{extra}\n"
-        "Declare a test bot on chain 998 from https://hyperpodium.xyz/bots/developers to see it in the sandbox.\n"
+        "Declare a test bot on chain 998 from https://hyperpodium.xyz/developers/bots to see it in the sandbox.\n"
         "Past results do not guarantee future results.\n"
     )
 

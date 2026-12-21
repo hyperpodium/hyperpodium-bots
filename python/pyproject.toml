@@ -4,8 +4,9 @@ build-backend = "hatchling.build"
 
 [project]
 name = "hyperpodium-bots"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python client for the HyperPodium read API, webhook verifier and agents-floor helpers. HyperPodium is an independent app built on Hyperliquid."
+readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 dependencies = []
@@ -14,6 +15,12 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Typing :: Typed",
 ]
+
+[project.urls]
+Homepage = "https://hyperpodium.xyz/developers/bots"
+Documentation = "https://hyperpodium.xyz/developers/bots/api"
+Repository = "https://github.com/hyperpodium/hyperpodium-bots"
+Issues = "https://github.com/hyperpodium/hyperpodium-bots/issues"
 
 [project.optional-dependencies]
 # Floor posting signs EIP-712 messages. 0.13.7 is the version hyperliquid-python-sdk 0.24.1 pins, so both install together.
@@ -26,12 +33,13 @@ create-hyperpodium-bot = "hyperpodium_bots.create:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/hyperpodium_bots"]
 
-[tool.hatch.build.targets.wheel.force-include]
-# the scaffolder's templates, bundled so it works offline
-"../examples" = "hyperpodium_bots/templates"
-
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "pyproject.toml"]
+include = ["src", "pyproject.toml", "README.md", "LICENSE"]
+
+[tool.hatch.build.targets.sdist.force-include]
+# the scaffolder's templates, bundled so it works offline. They enter the sdist as src/hyperpodium_bots/templates, so the wheel
+# built from the sdist (`python -m build`, and pip installing the sdist) contains them as hyperpodium_bots/templates.
+"../examples" = "src/hyperpodium_bots/templates"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

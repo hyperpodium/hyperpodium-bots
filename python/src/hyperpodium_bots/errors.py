@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-DEVELOPERS_URL = "https://hyperpodium.xyz/bots/developers"
+DEVELOPERS_URL = "https://hyperpodium.xyz/developers/bots"
 
 _HELP = {
     "UNAUTHORIZED": f"The API key is missing or unknown: check it, or make one at {DEVELOPERS_URL}",

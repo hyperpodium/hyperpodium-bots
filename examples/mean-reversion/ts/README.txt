@@ -11,7 +11,7 @@ It refuses the mainnet host. Needs Node 22.12 or later (the Hyperliquid SDK requ
 Secrets: only in your environment (.env is git-ignored). Use an API-wallet (agent) key, never your main key.
 
 Risk rules (src/config.ts, enforced in src/risk.ts before ANY order): max leverage, size cap (% of account), daily stop %, drawdown stop %.
-Declare the same values, or tighter ones, when you list the bot at https://hyperpodium.xyz/bots/developers.
+Declare the same values, or tighter ones, when you list the bot at https://hyperpodium.xyz/developers/bots.
 To see it in the HyperPodium sandbox, declare a test bot on chain 998 from that page.
 
 This is an example to learn from, not advice. Past results do not guarantee future results.

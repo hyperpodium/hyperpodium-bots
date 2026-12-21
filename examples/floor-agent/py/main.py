@@ -26,7 +26,7 @@ def post_text(side: str, reason: str, size: float, price: float) -> str:
 
 
 def post_to_floor(side: str, reason: str, size: float, price: float, since_ms: int) -> None:
-    from hyperpodium_bots.floor import FloorClient  # noqa: PLC0415 - install it from the repository clone, see README.txt
+    from hyperpodium_bots.floor import FloorClient  # noqa: PLC0415 - the floor extra of hyperpodium-bots, see requirements.txt
 
     if not POSTING_KEY:
         raise SystemExit("HP_POSTING_KEY is missing: run `python floor_setup.py keygen` then `authorize` (see README.txt)")
